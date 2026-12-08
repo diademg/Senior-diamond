@@ -5,6 +5,15 @@ import { useState } from "react";
 const portrait = "/images/ChatGPT_Image_Sep_12__2026__08_46_11_AM-removebg-preview-removebg-preview.png";
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
+const selectedProjects = [
+  { number: "01", title: "Bokt", category: "BRAND WEBSITE", url: "https://bokt-updated-site.webflow.io/", screenshot: "https://raw.githubusercontent.com/diademg/Senior-diamond/main/Bokt%20Site.png" },
+  { number: "02", title: "Outdoor Grilling Company", category: "BBQ CATERING · HOSPITALITY", url: "https://www.outdoorgrillingcompanybbq.com/" },
+  { number: "03", title: "OwnPath 401(k)", category: "RETIREMENT · FINANCIAL SERVICES", url: "https://www.ownpath401k.com/" },
+  { number: "04", title: "2THEWORLD", category: "STREETWEAR · SHOPIFY", url: "https://www.2thewrld.com/" },
+  { number: "05", title: "Hamburg Distilling Company", category: "DISTILLING · E-COMMERCE", url: "https://hamburgdistilling.com/" },
+  { number: "06", title: "Shop North Peak", category: "SHOPIFY STORE", url: "https://shopnorthpeak.co/" }
+];
+
 const testimonials = [
   { quote: "Emmanuel did an excellent job with my Webflow website design and CMS setup. Great communication, attention to detail, and quality delivery. I am very satisfied with the results. Highly recommended!", name: "tony", service: "WEBFLOW DESIGN & CMS" },
   { quote: "Emmanuel did a fantastic job redesigning my Webflow website and optimizing it for SEO. The results are clean, professional, and well-structured. Great communication and attention to detail. Highly recommended!", name: "michael", service: "WEBFLOW REDESIGN & SEO" },
@@ -63,28 +72,26 @@ export default function Home() {
         <div><span className="section-eyebrow">SELECTED WORK / 2026</span><h2 id="work-title">A few projects, <em>built with purpose.</em></h2></div>
         <p>A look at websites shaped around each brand, its audience, and the experience it needs to deliver.</p>
       </div>
-      <div className="work-grid">
-        <article className="work-card">
-          <a className="work-preview" href="https://bokt-updated-site.webflow.io/" target="_blank" rel="noreferrer" aria-label="View Bokt website">
-            <iframe className="bokt-screenshot-frame" title="Bokt homepage screenshot preview" loading="lazy" tabIndex={-1} srcDoc={`<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}</style></head><body><img src="https://raw.githubusercontent.com/diademg/Senior-diamond/main/Bokt%20Site.png" alt="Bokt website homepage preview"></body></html>`}/>
-            <span className="preview-open"><Arrow/></span>
-          </a>
-          <div className="work-meta"><div className="work-title-wrap"><span className="work-number">01</span><div><h3>Bokt</h3><p>BRAND WEBSITE</p></div></div><a className="work-arrow" href="https://bokt-updated-site.webflow.io/" target="_blank" rel="noreferrer" aria-label="Open Bokt project"><Arrow/></a></div>
-        </article>
-        <article className="work-card">
-          <a className="work-preview" href="https://www.outdoorgrillingcompanybbq.com/" target="_blank" rel="noreferrer" aria-label="View Outdoor Grilling Company website">
-            <iframe src="https://www.outdoorgrillingcompanybbq.com/" title="Outdoor Grilling Company website preview" loading="lazy" tabIndex={-1}/>
-            <span className="preview-open"><Arrow/></span>
-          </a>
-          <div className="work-meta"><div className="work-title-wrap"><span className="work-number">02</span><div><h3>Outdoor Grilling Company</h3><p>BBQ CATERING · HOSPITALITY</p></div></div><a className="work-arrow" href="https://www.outdoorgrillingcompanybbq.com/" target="_blank" rel="noreferrer" aria-label="Open Outdoor Grilling Company project"><Arrow/></a></div>
-        </article>
-        <article className="work-card">
-          <a className="work-preview" href="https://www.ownpath401k.com/" target="_blank" rel="noreferrer" aria-label="View OwnPath 401k website">
-            <iframe src="https://www.ownpath401k.com/" title="OwnPath 401k website preview" loading="lazy" tabIndex={-1}/>
-            <span className="preview-open"><Arrow/></span>
-          </a>
-          <div className="work-meta"><div className="work-title-wrap"><span className="work-number">03</span><div><h3>OwnPath 401(k)</h3><p>RETIREMENT · FINANCIAL SERVICES</p></div></div><a className="work-arrow" href="https://www.ownpath401k.com/" target="_blank" rel="noreferrer" aria-label="Open OwnPath 401k project"><Arrow/></a></div>
-        </article>
+      <div className="work-grid" aria-label="Selected projects auto-scrolling carousel">
+        <div className="work-marquee-track">
+          {[0, 1].map((copy) => (
+            <div className="work-marquee-group" key={copy} aria-hidden={copy === 1 ? "true" : undefined}>
+              {selectedProjects.map((project) => (
+                <article className="work-card" key={project.number} aria-hidden={copy === 1 ? "true" : undefined}>
+                  <a className="work-preview" href={project.url} target="_blank" rel="noreferrer" aria-label={copy === 1 ? undefined : `View ${project.title} website`} tabIndex={copy === 1 ? -1 : undefined}>
+                    {project.screenshot ? (
+                      <iframe className="bokt-screenshot-frame" title={`${project.title} website preview`} loading="lazy" tabIndex={-1} srcDoc={`<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff}img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}</style></head><body><img src="${project.screenshot}" alt="${project.title} website homepage preview"></body></html>`}/>
+                    ) : (
+                      <iframe src={project.url} title={`${project.title} website preview`} loading="lazy" tabIndex={-1}/>
+                    )}
+                    <span className="preview-open"><Arrow/></span>
+                  </a>
+                  <div className="work-meta"><div className="work-title-wrap"><span className="work-number">{project.number}</span><div><h3>{project.title}</h3><p>{project.category}</p></div></div><a className="work-arrow" href={project.url} target="_blank" rel="noreferrer" aria-label={copy === 1 ? undefined : `Open ${project.title} project`} tabIndex={copy === 1 ? -1 : undefined}><Arrow/></a></div>
+                </article>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
       <div className="work-footer"><span>SELECTED WORK / 2026</span><span>Strategy, design &amp; Webflow development</span></div>
     </section>
