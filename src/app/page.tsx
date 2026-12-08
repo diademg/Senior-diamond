@@ -235,10 +235,10 @@ export default function Home() {
         <label>TIMELINE<select name="timeline" defaultValue=""><option value="" disabled>When would you like to start?</option><option>As soon as possible</option><option>Within 2–3 weeks</option><option>Within a month</option><option>Flexible</option></select></label>
         <fieldset className="contact-services"><legend>WHAT DO YOU NEED HELP WITH?</legend>
           <label><input type="checkbox" name="services" value="Webflow website" /> Webflow website</label>
-          <label><input type="checkbox" name="services" value="Website redesign" /> Website redesign</label>
-          <label><input type="checkbox" name="services" value="Landing page" /> Landing page</label>
-          <label><input type="checkbox" name="services" value="Webflow CMS" /> Webflow CMS</label>
-          <label><input type="checkbox" name="services" value="Website optimization" /> Website optimization</label>
+          <label><input type="checkbox" name="services" value="Webflow redesign" /> Webflow redesign</label>
+          <label><input type="checkbox" name="services" value="Shopify" /> Shopify</label>
+          <label><input type="checkbox" name="services" value="Google AdSense" /> Google AdSense</label>
+          <label><input type="checkbox" name="services" value="GoHighLevel" /> GoHighLevel</label>
           <label><input type="checkbox" name="services" value="Something else" /> Something else</label>
         </fieldset>
         <label>PROJECT DETAILS<textarea name="details" rows={4} placeholder="What are you looking to build, and what is not working?" required /></label>
