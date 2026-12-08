@@ -9,7 +9,7 @@ const selectedProjects = [
   { number: "01", title: "Bokt", category: "BRAND WEBSITE", url: "https://bokt-updated-site.webflow.io/", screenshot: "https://raw.githubusercontent.com/diademg/Senior-diamond/main/Bokt%20Site.png" },
   { number: "02", title: "Outdoor Grilling Company", category: "BBQ CATERING · HOSPITALITY", url: "https://www.outdoorgrillingcompanybbq.com/" },
   { number: "03", title: "OwnPath 401(k)", category: "RETIREMENT · FINANCIAL SERVICES", url: "https://www.ownpath401k.com/" },
-  { number: "04", title: "2THEWORLD", category: "STREETWEAR · SHOPIFY", url: "https://www.2thewrld.com/", screenshot: "https://www.2thewrld.com/cdn/shop/files/BF8D643C-50CD-4683-9908-1AC302F97184.webp?v=1740460591&width=2448" },
+  { number: "04", title: "2THEWORLD", category: "STREETWEAR · SHOPIFY", url: "https://www.2thewrld.com/", screenshot: "https://raw.githubusercontent.com/diademg/Senior-diamond/main/2the%20world.png" },
   { number: "05", title: "Hamburg Distilling Company", category: "DISTILLING · E-COMMERCE", url: "https://hamburgdistilling.com/" },
   { number: "06", title: "Shop North Peak", category: "SHOPIFY STORE", url: "https://shopnorthpeak.co/" }
 ];
